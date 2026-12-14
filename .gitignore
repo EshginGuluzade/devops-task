@@ -1,0 +1,13 @@
+**/.terraform/*
+*.tfvars 
+*.tfvars.json
+!staging.tfvars
+!production.tfvars
+
+*.tfstate
+*.tfstate.*
+*.tfbackend
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
