@@ -8,6 +8,8 @@ on:
       - "services/**"
       - "templates/**"
       - ".github/workflows/terraform-plan.yml"
+      - ".github/workflows/terraform-apply.yml"
+      - ".github/workflows/terraform-apply-environment.yml"
 
 permissions: {}
 

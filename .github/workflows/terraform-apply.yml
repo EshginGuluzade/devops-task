@@ -1,0 +1,63 @@
+name: Terraform apply
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  labels:
+    name: Read PR labels
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      staging: ${{ steps.labels.outputs.staging }}
+      production: ${{ steps.labels.outputs.production }}
+    steps:
+      - name: Find labels of the merged PR
+        id: labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          labels=$(gh api "repos/${GH_REPO}/commits/${COMMIT_SHA}/pulls" \
+            --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | first | .labels // [] | .[].name')
+          echo "Labels on the merged PR: ${labels:-none}"
+          for env in staging production; do
+            if grep -qx "$env" <<< "$labels"; then
+              echo "${env}=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "${env}=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+  staging:
+    name: Staging
+    needs: labels
+    if: needs.labels.outputs.staging == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-apply-environment.yml
+    with:
+      environment: staging
+    secrets:
+      account_id: ${{ secrets.STAGING_AWS_ACCOUNT_ID }}
+
+  production:
+    name: Production
+    needs: [labels, staging]
+    if: ${{ !cancelled() && needs.labels.outputs.production == 'true' && (needs.staging.result == 'success' || needs.staging.result == 'skipped') }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-apply-environment.yml
+    with:
+      environment: production
+    secrets:
+      account_id: ${{ secrets.PRODUCTION_AWS_ACCOUNT_ID }}
