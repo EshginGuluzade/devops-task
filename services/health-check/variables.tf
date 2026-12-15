@@ -18,3 +18,33 @@ variable "table_deletion_protection" {
   description = "Block deleting the requests table until this is turned off"
   type        = bool
 }
+
+variable "ecr_repository_name" {
+  description = "ECR repository with the service's image"
+  type        = string
+}
+
+variable "vpc_id" {
+  description = "VPC the function runs in"
+  type        = string
+}
+
+variable "private_subnet_ids" {
+  description = "Private subnets for the function"
+  type        = list(string)
+}
+
+variable "dynamodb_endpoint_id" {
+  description = "DynamoDB gateway endpoint ID- the function may write to the table only through it"
+  type        = string
+}
+
+variable "dynamodb_prefix_list_id" {
+  description = "DynamoDB prefix list ID, for the security group's outbound rule"
+  type        = string
+}
+
+variable "log_retention_in_days" {
+  description = "Days to keep the function's logs"
+  type        = number
+}

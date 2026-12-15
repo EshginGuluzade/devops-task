@@ -21,4 +21,11 @@ module "health_check" {
 
   # for now set to false for develpoemt purposes
   table_deletion_protection = false
+
+  ecr_repository_name     = module.stack.ecr_repository_name
+  vpc_id                  = module.stack.vpc_id
+  private_subnet_ids      = module.stack.private_subnet_ids
+  dynamodb_endpoint_id    = module.stack.dynamodb_endpoint_id
+  dynamodb_prefix_list_id = module.stack.dynamodb_prefix_list_id
+  log_retention_in_days   = 7
 }
