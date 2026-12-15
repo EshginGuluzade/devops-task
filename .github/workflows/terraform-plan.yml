@@ -2,14 +2,6 @@ name: Terraform plan
 
 on:
   pull_request:
-    paths:
-      - "environments/**"
-      - "stack/**"
-      - "services/**"
-      - "templates/**"
-      - ".github/workflows/terraform-plan.yml"
-      - ".github/workflows/terraform-apply.yml"
-      - ".github/workflows/terraform-apply-environment.yml"
 
 permissions: {}
 
