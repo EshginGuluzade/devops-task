@@ -51,7 +51,7 @@ data "aws_iam_policy_document" "github_app_deploy" {
       "ecr:BatchCheckLayerAvailability",
       "ecr:BatchGetImage",
       "ecr:CompleteLayerUpload",
-      "ecr:DescribeImages", 
+      "ecr:DescribeImages",
       "ecr:InitiateLayerUpload",
       "ecr:PutImage",
       "ecr:UploadLayerPart",
@@ -63,7 +63,7 @@ data "aws_iam_policy_document" "github_app_deploy" {
     sid = "DeployFunctionCode"
     actions = [
       "lambda:GetFunction", # skip the deploy while the function doesn't exist
-      "lambda:GetFunctionConfiguration", 
+      "lambda:GetFunctionConfiguration",
       "lambda:UpdateFunctionCode",
     ]
     resources = [local.health_check_function_arn]
