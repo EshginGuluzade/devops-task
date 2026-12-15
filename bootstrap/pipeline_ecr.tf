@@ -1,0 +1,65 @@
+# github actions workflow access to the ECR repository that environments/<env> creates (templates/ecr).
+
+# Plan role - read only
+data "aws_iam_policy_document" "github_plan_ecr" {
+  statement {
+    sid = "ReadRepository"
+    actions = [
+      "ecr:DescribeRepositories",
+      "ecr:GetLifecyclePolicy",
+      "ecr:ListTagsForResource",
+    ]
+    resources = [local.ecr_repository_arn]
+  }
+}
+
+resource "aws_iam_role_policy" "github_plan_ecr" {
+  name   = "${var.environment}-github-plan-ecr"
+  role   = aws_iam_role.github_plan.id
+  policy = data.aws_iam_policy_document.github_plan_ecr.json
+}
+
+# Apply role - read + write
+data "aws_iam_policy_document" "github_apply_ecr" {
+  statement {
+    sid = "ManageRepository"
+    actions = [
+      "ecr:CreateRepository",
+      "ecr:DeleteRepository",
+      "ecr:DescribeRepositories",
+      "ecr:PutImageScanningConfiguration",
+      "ecr:PutImageTagMutability",
+      "ecr:PutLifecyclePolicy",
+      "ecr:GetLifecyclePolicy",
+      "ecr:DeleteLifecyclePolicy",
+      "ecr:ListTagsForResource",
+      "ecr:TagResource",
+      "ecr:UntagResource",
+    ]
+    resources = [local.ecr_repository_arn]
+  }
+
+  statement {
+    sid       = "EcrGrantsOnPipelineKeys"
+    actions   = ["kms:CreateGrant", "kms:RetireGrant"]
+    resources = [local.kms_key_arns]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:ResourceTag/Owner"
+      values   = [local.owner_tag]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = ["ecr.eu-west-1.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role_policy" "github_apply_ecr" {
+  name   = "${var.environment}-github-apply-ecr"
+  role   = aws_iam_role.github_apply.id
+  policy = data.aws_iam_policy_document.github_apply_ecr.json
+}
