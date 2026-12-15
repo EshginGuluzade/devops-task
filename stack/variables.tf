@@ -22,3 +22,8 @@ variable "log_retention_in_days" {
   description = "Days to keep VPC flow logs"
   type        = number
 }
+
+variable "ecr_force_delete" {
+  description = "Let terraform destroy delete the ECR repository even if it still has images"
+  type        = bool
+}

@@ -9,4 +9,5 @@ module "stack" {
     b = "10.10.2.0/24"
   }
   log_retention_in_days = 7
+  ecr_force_delete      = true
 }
