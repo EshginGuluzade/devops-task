@@ -29,7 +29,7 @@ data "aws_iam_policy_document" "github_plan_kms" {
     condition {
       test     = "StringEquals"
       variable = "aws:ResourceTag/Owner"
-      values   = [local.kms_owner_tag]
+      values   = [local.owner_tag]
     }
   }
 }
@@ -69,7 +69,7 @@ data "aws_iam_policy_document" "github_apply_kms" {
     condition {
       test     = "StringEquals"
       variable = "aws:RequestTag/Owner"
-      values   = [local.kms_owner_tag]
+      values   = [local.owner_tag]
     }
   }
 
@@ -81,7 +81,7 @@ data "aws_iam_policy_document" "github_apply_kms" {
     condition {
       test     = "StringEquals"
       variable = "aws:RequestTag/Owner"
-      values   = [local.kms_owner_tag]
+      values   = [local.owner_tag]
     }
   }
 
@@ -107,7 +107,7 @@ data "aws_iam_policy_document" "github_apply_kms" {
     condition {
       test     = "StringEquals"
       variable = "aws:ResourceTag/Owner"
-      values   = [local.kms_owner_tag]
+      values   = [local.owner_tag]
     }
   }
 
