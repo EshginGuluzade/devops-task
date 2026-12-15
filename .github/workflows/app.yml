@@ -50,8 +50,10 @@ jobs:
       - name: Trivy dependency scan
         run: trivy fs --severity HIGH,CRITICAL --exit-code 1 .
 
+      # Without --provenance=false BuildKit pushes an image index (image + attestation), which Lambda rejects
+      # https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html#nodejs-image-create
       - name: Build image
-        run: docker build --platform linux/amd64 -t "$IMAGE" .
+        run: docker build --platform linux/amd64 --provenance=false -t "$IMAGE" .
 
       # CRITICAL will fail the job
       - name: Trivy image scan
