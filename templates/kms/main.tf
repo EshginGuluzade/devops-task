@@ -51,11 +51,6 @@ resource "aws_kms_key" "this" {
   enable_key_rotation     = true
   deletion_window_in_days = var.deletion_window_in_days
   policy                  = data.aws_iam_policy_document.key.json
-
-  # The apply role (tf apply workflow) may only create and manage keys with this tag (bootstrap/pipeline_kms.tf).
-  tags = {
-    Owner = "pipeline"
-  }
 }
 
 resource "aws_kms_alias" "this" {
