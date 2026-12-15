@@ -17,7 +17,7 @@ variable "enable_dynamodb_endpoint" {
   description = "Add a DynamoDB gateway endpoint, so DynamoDB is reachable without internet"
   type        = bool
   # TODO: probably default should be true - will check later
-  default     = false
+  default = false
 }
 
 variable "flow_logs_retention_in_days" {
