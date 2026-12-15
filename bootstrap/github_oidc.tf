@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "github_plan_state" {
 
   statement {
     sid       = "UseStateKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
+    actions   = ["kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
     resources = [aws_kms_key.terraform_state.arn]
   }
 }
@@ -123,7 +123,7 @@ data "aws_iam_policy_document" "github_apply_state" {
 
   statement {
     sid       = "UseStateKey"
-    actions   = ["kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
+    actions   = ["kms:DescribeKey", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey"]
     resources = [aws_kms_key.terraform_state.arn]
   }
 }
