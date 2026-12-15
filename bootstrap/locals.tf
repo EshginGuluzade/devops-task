@@ -27,10 +27,13 @@ locals {
 
   requests_table_arn = "arn:aws:dynamodb:eu-west-1:${local.account_id}:table/${var.environment}-requests-db"
 
-  health_check_function_arn = "arn:aws:lambda:eu-west-1:${local.account_id}:function:${var.environment}-health-check-function"
+  health_check_function_arn  = "arn:aws:lambda:eu-west-1:${local.account_id}:function:${var.environment}-health-check-function"
+  health_check_role_arn      = "arn:aws:iam::${local.account_id}:role/${var.environment}-health-check-lambda"
+  health_check_log_group_arn = "arn:aws:logs:eu-west-1:${local.account_id}:log-group:/aws/lambda/${var.environment}-health-check-function"
 
   # IAM roles the pipeline will create for workloads
   workload_role_arns = [
     local.flow_logs_role_arn,
+    local.health_check_role_arn,
   ]
 }
