@@ -25,6 +25,8 @@ locals {
 
   ecr_repository_arn = "arn:aws:ecr:eu-west-1:${local.account_id}:repository/${var.environment}-health-check"
 
+  health_check_function_arn = "arn:aws:lambda:eu-west-1:${local.account_id}:function:${var.environment}-health-check-function"
+
   # IAM roles the pipeline will create for workloads
   workload_role_arns = [
     local.flow_logs_role_arn,
