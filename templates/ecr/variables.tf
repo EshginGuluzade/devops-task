@@ -14,6 +14,12 @@ variable "max_image_count" {
   default     = 30
 }
 
+variable "allow_lambda_pull" {
+  description = "Let Lambda functions in this account pull images (repository policy)"
+  type        = bool
+  default     = false
+}
+
 variable "force_delete" {
   description = "Let terraform destroy delete the repository even if it still has images"
   type        = bool

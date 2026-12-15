@@ -23,6 +23,11 @@ output "dynamodb_prefix_list_id" {
   value       = module.vpc.dynamodb_prefix_list_id
 }
 
+output "ecr_repository_name" {
+  description = "ECR repository name"
+  value       = module.ecr.repository_name
+}
+
 output "ecr_repository_arn" {
   description = "ECR repository ARN"
   value       = module.ecr.repository_arn

@@ -1,6 +1,7 @@
 output "repository_name" {
   description = "Repository name"
   value       = aws_ecr_repository.this.name
+  depends_on = [aws_ecr_repository_policy.lambda_pull]
 }
 
 output "repository_arn" {
