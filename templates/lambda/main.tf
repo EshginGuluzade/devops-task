@@ -59,7 +59,16 @@ data "aws_iam_policy_document" "this" {
       "ec2:AssignPrivateIpAddresses",
       "ec2:UnassignPrivateIpAddresses",
     ]
-    resources = ["${local.ec2_arn_prefix}:network-interface/*"]
+
+    # it seems Lambda checks these on "*" when the function is created
+    # https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html#configuration-vpc-permissions
+    resources = ["*"]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:RequestedRegion"
+      values   = [local.region]
+    }
   }
 }
 
