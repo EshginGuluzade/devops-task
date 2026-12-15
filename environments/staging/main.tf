@@ -17,7 +17,7 @@ module "health_check" {
 
   environment = local.environment
 
-  kms_key_arn               = module.stack.app_key_arn
+  kms_key_arn = module.stack.app_key_arn
 
   # for now set to false for develpoemt purposes
   table_deletion_protection = false
