@@ -14,6 +14,7 @@ provider "aws" {
     tags = {
       Environment = local.environment
       ManagedBy   = "terraform"
+      Owner       = "pipeline"
     }
   }
 }
