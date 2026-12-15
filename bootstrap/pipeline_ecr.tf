@@ -6,7 +6,9 @@ data "aws_iam_policy_document" "github_plan_ecr" {
     sid = "ReadRepository"
     actions = [
       "ecr:DescribeRepositories",
+      "ecr:DescribeImages", # data "aws_ecr_image" in services/health-check
       "ecr:GetLifecyclePolicy",
+      "ecr:GetRepositoryPolicy",
       "ecr:ListTagsForResource",
     ]
     resources = [local.ecr_repository_arn]
@@ -32,6 +34,10 @@ data "aws_iam_policy_document" "github_apply_ecr" {
       "ecr:PutLifecyclePolicy",
       "ecr:GetLifecyclePolicy",
       "ecr:DeleteLifecyclePolicy",
+      "ecr:SetRepositoryPolicy",
+      "ecr:GetRepositoryPolicy",
+      "ecr:DeleteRepositoryPolicy",
+      "ecr:DescribeImages",
       "ecr:ListTagsForResource",
       "ecr:TagResource",
       "ecr:UntagResource",
