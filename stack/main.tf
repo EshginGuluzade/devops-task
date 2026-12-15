@@ -20,7 +20,8 @@ module "vpc" {
 module "ecr" {
   source = "../templates/ecr"
 
-  name         = "${var.environment}-health-check"
-  kms_key_arn  = module.app_key.key_arn
-  force_delete = var.ecr_force_delete
+  name              = "${var.environment}-health-check"
+  kms_key_arn       = module.app_key.key_arn
+  allow_lambda_pull = true
+  force_delete      = var.ecr_force_delete
 }
