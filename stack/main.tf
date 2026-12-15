@@ -16,3 +16,11 @@ module "vpc" {
   flow_logs_retention_in_days = var.log_retention_in_days
   kms_key_arn                 = module.app_key.key_arn
 }
+
+module "ecr" {
+  source = "../templates/ecr"
+
+  name         = "${var.environment}-docker-registry"
+  kms_key_arn  = module.app_key.key_arn
+  force_delete = var.ecr_force_delete
+}
