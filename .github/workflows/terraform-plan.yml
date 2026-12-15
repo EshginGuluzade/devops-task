@@ -51,6 +51,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      pull-requests: write # needed for adding/removing labels and comments on PR
     strategy:
       fail-fast: false # we want to run plan for all env regardless of if one fails
       matrix:
@@ -97,3 +98,46 @@ jobs:
           terraform plan -input=false -no-color -detailed-exitcode -out=tfplan | tee plan.txt || exit_code=$?
           echo "exitcode=${exit_code}" >> "$GITHUB_OUTPUT"
           if [ "$exit_code" -eq 1 ]; then exit 1; fi
+
+      - name: Update PR label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # EXIT_CODE: 2=changes present, 0=no changes, 1=error
+          EXIT_CODE: ${{ steps.plan.outputs.exitcode }}
+        run: |
+          if [ "$EXIT_CODE" -eq 2 ]; then
+            gh pr edit "$PR_NUMBER" --add-label "$ENVIRONMENT"
+          else
+            gh pr edit "$PR_NUMBER" --remove-label "$ENVIRONMENT"
+          fi
+
+      - name: Comment plan on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EXIT_CODE: ${{ steps.plan.outputs.exitcode }}
+        run: |
+          marker="<!-- terraform-plan-${ENVIRONMENT} -->"
+          if [ "$EXIT_CODE" -eq 2 ]; then result="changes"; else result="no changes"; fi
+          {
+            echo "$marker"
+            echo "### Terraform plan: ${ENVIRONMENT} (${result})"
+            echo
+            echo "<details><summary>Show plan</summary>"
+            echo
+            echo '```'
+            cat plan.txt
+            echo '```'
+            echo
+            echo "</details>"
+          } > comment.md
+          comment_id=$(gh api "repos/${GH_REPO}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"${marker}\"))) | .id" | head -n 1)
+          if [ -n "$comment_id" ]; then
+            gh api -X PATCH "repos/${GH_REPO}/issues/comments/${comment_id}" -F body=@comment.md --silent
+          else
+            gh pr comment "$PR_NUMBER" --body-file comment.md
+          fi
