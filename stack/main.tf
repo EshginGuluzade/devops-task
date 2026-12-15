@@ -20,7 +20,7 @@ module "vpc" {
 module "ecr" {
   source = "../templates/ecr"
 
-  name         = "${var.environment}-docker-registry"
+  name         = "${var.environment}-health-check"
   kms_key_arn  = module.app_key.key_arn
   force_delete = var.ecr_force_delete
 }
