@@ -22,7 +22,7 @@ const event = (httpMethod, body = null) => ({
   requestContext: {
     requestId: 'request-1',
     stage: 'test',
-    identity: { sourceIp: '127.0.0.1', userAgent: 'node-test', apiKey: 'secret-key' },
+    identity: { sourceIp: '127.0.0.1', userAgent: 'node-test', apiKey: 'secret-key', apiKeyId: 'key-1' },
   },
 });
 
@@ -40,6 +40,7 @@ test('GET returns 200 and saves the request', async () => {
   assert.match(Item.id, /^[0-9a-f-]{36}$/);
   assert.equal(Item.method, 'GET');
   assert.equal(Item.stage, 'test');
+  assert.equal(Item.apiKeyId, 'key-1');
   assert.equal(Item.payload, undefined);
 });
 
