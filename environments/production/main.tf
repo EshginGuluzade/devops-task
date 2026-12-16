@@ -26,4 +26,9 @@ module "health_check" {
   dynamodb_endpoint_id    = module.stack.dynamodb_endpoint_id
   dynamodb_prefix_list_id = module.stack.dynamodb_prefix_list_id
   log_retention_in_days   = 30
+
+  api_gateway_cloudwatch_role_arn = module.stack.api_gateway_cloudwatch_role_arn
+  api_throttle_rate_limit         = 20
+  api_throttle_burst_limit        = 40
+  api_quota_per_day               = 10000
 }

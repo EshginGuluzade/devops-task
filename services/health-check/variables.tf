@@ -48,3 +48,23 @@ variable "log_retention_in_days" {
   description = "Days to keep the function's logs"
   type        = number
 }
+
+variable "api_gateway_cloudwatch_role_arn" {
+  description = "CloudWatch role from the account's API Gateway settings (stack/), needed for access logs"
+  type        = string
+}
+
+variable "api_throttle_rate_limit" {
+  description = "API requests per second"
+  type        = number
+}
+
+variable "api_throttle_burst_limit" {
+  description = "API burst of requests above the rate"
+  type        = number
+}
+
+variable "api_quota_per_day" {
+  description = "API requests per day per API key"
+  type        = number
+}
