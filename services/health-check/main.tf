@@ -77,3 +77,33 @@ module "function" {
   kms_key_arn           = var.kms_key_arn
   policy_json           = data.aws_iam_policy_document.function.json
 }
+
+module "api" {
+  source = "../../templates/api-gateway"
+
+  name       = "${var.environment}-health-check"
+  stage_name = var.environment
+  path_part  = "health"
+  methods    = ["GET", "POST"]
+
+  # POST without "payload" gets 400 from API Gateway; the function checks it again
+  request_body_schemas = {
+    POST = jsonencode({
+      "$schema" = "http://json-schema.org/draft-04/schema#"
+      title     = "HealthCheckPost"
+      type      = "object"
+      required  = ["payload"]
+    })
+  }
+
+  lambda_function_name = module.function.function_name
+  lambda_invoke_arn    = module.function.invoke_arn
+
+  throttle_rate_limit  = var.api_throttle_rate_limit
+  throttle_burst_limit = var.api_throttle_burst_limit
+  quota_per_day        = var.api_quota_per_day
+
+  log_retention_in_days = var.log_retention_in_days
+  kms_key_arn           = var.kms_key_arn
+  cloudwatch_role_arn   = var.api_gateway_cloudwatch_role_arn
+}
