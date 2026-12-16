@@ -37,3 +37,8 @@ output "ecr_repository_url" {
   description = "ECR repository URL"
   value       = module.ecr.repository_url
 }
+
+output "api_gateway_cloudwatch_role_arn" {
+  description = "CloudWatch role in the account's API Gateway settings"
+  value       = aws_api_gateway_account.this.cloudwatch_role_arn
+}
