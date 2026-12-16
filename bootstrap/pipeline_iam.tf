@@ -42,6 +42,19 @@ data "aws_iam_policy_document" "github_apply_iam" {
     ]
     resources = local.workload_role_arns
   }
+
+  # API Gateway rejected scoped policy on its account-level CloudWatch role - so it gets the AWS managed one.
+  statement {
+    sid       = "AttachApiGatewayLoggingPolicy"
+    actions   = ["iam:AttachRolePolicy", "iam:DetachRolePolicy"]
+    resources = [local.api_gateway_cloudwatch_role_arn]
+
+    condition {
+      test     = "ArnEquals"
+      variable = "iam:PolicyARN"
+      values   = [local.api_gateway_logging_policy_arn]
+    }
+  }
 }
 
 resource "aws_iam_policy" "github_apply_iam" {

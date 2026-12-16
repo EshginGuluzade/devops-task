@@ -33,6 +33,7 @@ locals {
 
   apigateway_arn_prefix           = "arn:aws:apigateway:eu-west-1::"
   api_gateway_cloudwatch_role_arn = "arn:aws:iam::${local.account_id}:role/${var.environment}-api-gateway-cloudwatch"
+  api_gateway_logging_policy_arn  = "arn:aws:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
   health_check_api_log_group_arn  = "arn:aws:logs:eu-west-1:${local.account_id}:log-group:/aws/apigateway/${var.environment}-health-check-api"
 
   # IAM roles the pipeline will create for workloads
