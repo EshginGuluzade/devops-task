@@ -58,8 +58,12 @@ data "aws_iam_policy_document" "github_apply_dynamodb" {
   }
 }
 
-resource "aws_iam_role_policy" "github_apply_dynamodb" {
+resource "aws_iam_policy" "github_apply_dynamodb" {
   name   = "${var.environment}-github-apply-dynamodb"
-  role   = aws_iam_role.github_apply.id
   policy = data.aws_iam_policy_document.github_apply_dynamodb.json
+}
+
+resource "aws_iam_role_policy_attachment" "github_apply_dynamodb" {
+  role       = aws_iam_role.github_apply.name
+  policy_arn = aws_iam_policy.github_apply_dynamodb.arn
 }
