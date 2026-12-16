@@ -37,6 +37,7 @@ exports.handler = async (event) => {
       sourceIp: identity.sourceIp,
       userAgent: identity.userAgent,
       requestId,
+      stage: event.requestContext.stage,
       payload,
     },
   }));
