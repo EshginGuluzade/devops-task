@@ -198,8 +198,12 @@ data "aws_iam_policy_document" "github_apply_vpc" {
   }
 }
 
-resource "aws_iam_role_policy" "github_apply_vpc" {
+resource "aws_iam_policy" "github_apply_vpc" {
   name   = "${var.environment}-github-apply-vpc"
-  role   = aws_iam_role.github_apply.id
   policy = data.aws_iam_policy_document.github_apply_vpc.json
+}
+
+resource "aws_iam_role_policy_attachment" "github_apply_vpc" {
+  role       = aws_iam_role.github_apply.name
+  policy_arn = aws_iam_policy.github_apply_vpc.arn
 }

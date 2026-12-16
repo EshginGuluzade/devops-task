@@ -96,10 +96,8 @@ data "aws_iam_policy_document" "github_apply_trust" {
   }
 }
 
-
-# TODO:FIX: looks like role can have 10240 bytes limit for all inline policies together - since we have many pipeline_*.tf files
-# that each add one inline policy to the role we already hit the limit
-# so we will need to refactor to use aws_iam_policy + aws_iam_role_policy_attachment instead of aws_iam_role_policy
+# Apply role permissions are managed policies now (aws_iam_policy + attachment), one per pipeline_*.tf file:
+# all inline policies on role share 10240 chars limit, which the apply role hit at API Gateway.
 # https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html
 resource "aws_iam_role" "github_apply" {
   name               = "${var.environment}-github-apply"
@@ -133,8 +131,12 @@ data "aws_iam_policy_document" "github_apply_state" {
   }
 }
 
-resource "aws_iam_role_policy" "github_apply_state" {
+resource "aws_iam_policy" "github_apply_state" {
   name   = "${var.environment}-github-apply-state"
-  role   = aws_iam_role.github_apply.id
   policy = data.aws_iam_policy_document.github_apply_state.json
+}
+
+resource "aws_iam_role_policy_attachment" "github_apply_state" {
+  role       = aws_iam_role.github_apply.name
+  policy_arn = aws_iam_policy.github_apply_state.arn
 }

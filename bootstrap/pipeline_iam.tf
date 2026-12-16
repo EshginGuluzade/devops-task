@@ -44,8 +44,12 @@ data "aws_iam_policy_document" "github_apply_iam" {
   }
 }
 
-resource "aws_iam_role_policy" "github_apply_iam" {
+resource "aws_iam_policy" "github_apply_iam" {
   name   = "${var.environment}-github-apply-iam"
-  role   = aws_iam_role.github_apply.id
   policy = data.aws_iam_policy_document.github_apply_iam.json
+}
+
+resource "aws_iam_role_policy_attachment" "github_apply_iam" {
+  role       = aws_iam_role.github_apply.name
+  policy_arn = aws_iam_policy.github_apply_iam.arn
 }
