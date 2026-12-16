@@ -21,6 +21,7 @@ const event = (httpMethod, body = null) => ({
   headers: { 'x-api-key': 'secret-key' },
   requestContext: {
     requestId: 'request-1',
+    stage: 'test',
     identity: { sourceIp: '127.0.0.1', userAgent: 'node-test', apiKey: 'secret-key' },
   },
 });
@@ -38,6 +39,7 @@ test('GET returns 200 and saves the request', async () => {
   assert.equal(TableName, 'test-table');
   assert.match(Item.id, /^[0-9a-f-]{36}$/);
   assert.equal(Item.method, 'GET');
+  assert.equal(Item.stage, 'test');
   assert.equal(Item.payload, undefined);
 });
 
