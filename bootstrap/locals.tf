@@ -31,9 +31,14 @@ locals {
   health_check_role_arn      = "arn:aws:iam::${local.account_id}:role/${var.environment}-health-check-lambda"
   health_check_log_group_arn = "arn:aws:logs:eu-west-1:${local.account_id}:log-group:/aws/lambda/${var.environment}-health-check-function"
 
+  apigateway_arn_prefix           = "arn:aws:apigateway:eu-west-1::"
+  api_gateway_cloudwatch_role_arn = "arn:aws:iam::${local.account_id}:role/${var.environment}-api-gateway-cloudwatch"
+  health_check_api_log_group_arn  = "arn:aws:logs:eu-west-1:${local.account_id}:log-group:/aws/apigateway/${var.environment}-health-check-api"
+
   # IAM roles the pipeline will create for workloads
   workload_role_arns = [
     local.flow_logs_role_arn,
     local.health_check_role_arn,
+    local.api_gateway_cloudwatch_role_arn,
   ]
 }

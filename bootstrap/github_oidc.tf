@@ -96,6 +96,11 @@ data "aws_iam_policy_document" "github_apply_trust" {
   }
 }
 
+
+# TODO:FIX: looks like role can have 10240 bytes limit for all inline policies together - since we have many pipeline_*.tf files
+# that each add one inline policy to the role we already hit the limit
+# so we will need to refactor to use aws_iam_policy + aws_iam_role_policy_attachment instead of aws_iam_role_policy
+# https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html
 resource "aws_iam_role" "github_apply" {
   name               = "${var.environment}-github-apply"
   description        = "Assumed by GitHub Actions in the ${var.environment} environment to run terraform apply"
