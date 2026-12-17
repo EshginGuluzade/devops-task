@@ -38,6 +38,7 @@ exports.handler = async (event) => {
       userAgent: identity.userAgent,
       requestId,
       stage: event.requestContext.stage,
+      apiKeyId: identity.apiKeyId,
       payload,
     },
   }));
